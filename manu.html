@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="manu.css">
+  <title>Manualidades</title>
+</head>
+
+<body>
+
+<!-- 🔹 NAVBAR -->
+<nav class="navbar">
+  <!-- Contenedor del logo -->
+<a href="index.html">
+  <img class="logo" src="logop.png" alt="logo">
+</a>
+  <ul class="nav-links">
+    <li><a href="rop.html">Ropa</a></li>
+    <li><a href="manu.html">Manualidades</a></li>
+    <li><a href="ves.html">Vestidos</a></li>
+    <li><a href="ale.html">Alebrijes</a></li>
+    <li><a href="#" id="abrirFormularioManu">Diseño Manualidades</a></li>
+    <li class="cart-icon" onclick="toggleCart()">🛒 <span id="cart-count">0</span></li>
+  </ul>
+</nav>
+<!-- 🔹 Panel del carrito -->
+<div class="cart-panel" id="cart-panel">
+  <div class="cart-header">
+    <h3>Tu carrito 🛍️</h3>
+    <span onclick="toggleCart()" class="cerrar-cart">✖</span>
+  </div>
+  <div class="cart-items"></div>
+  <div class="cart-total">Total: $0 MXN</div>
+  <button onclick="clearCart()" class="clear-cart">Vaciar carrito</button>
+</div>
+
+<!-- 🔹 Banner superior -->
+<div class="top-bar">
+  <div class="carousel-text">
+    <p>✨ Envío gratis en pedidos mayores a $1,000 MXN</p>
+    <p>🌸 Artesanías oaxaqueñas hechas con amor</p>
+    <p>🎁 Productos únicos y personalizados</p>
+    <p>💜 Gracias por apoyar el arte mexicano</p>
+  </div>
+</div>
+
+<!-- 🔹 Productos -->
+<section class="productos">
+  <h2 class="section-title">Manos que inspiran, corazones que disfrutan</h2>
+  <div class="grid-productos">
+
+    <!-- 🔸 Ejemplo de producto1 -->
+    <div class="producto-card" data-material="barro" data-tamano="grande" data-uso="regalo">
+      <img src="manualidades/m1.webp" alt="Centro de mesa">
+      <h3>Centro de mesa</h3>
+      <p class="precio">$450 MXN</p>
+      <p class="descripcion">Centro artesanal hecho con madera tallada.</p>
+      <button class="btn" onclick="addToCart('Centro de mesa', 450)">Agregar al carrito</button>
+    </div>
+
+      <!-- Producto 2 -->
+      <div class="producto-card"
+     data-material="madera"
+     data-tamano="mediano"
+     data-uso="decoracion">
+        <img src="manualidades/m2.webp" alt="Vestido para niña">
+        <h3>Tazas</h3>
+        <p class="precio">$380 MXN</p>
+        <p class="descripcion">Vestido hecho a mano, ideal para ocasiones especiales.</p>
+        <form action="agregar_carrito.php" method="POST">
+          <input type="hidden" name="nombre" value="Vestido Infantil">
+          <input type="hidden" name="precio" value="380">
+          <button class="btn" onclick="addToCart('Centro de mesa', 450)">Agregar al carrito</button>
+
+        </form>
+      </div>
+
+      <!-- Producto 3 -->
+      <div class="producto-card"
+     data-material="madera"
+     data-tamano="mediano"
+     data-uso="decoracion">
+        <img src="manualidades/m1.jpg" alt="Blusa tradicional">
+        <h3>Servilleta</h3>
+        <p class="precio">$500 MXN</p>
+        <p class="descripcion">Blusa bordada a mano con motivos oaxaqueños.</p>
+        <form action="agregar_carrito.php" method="POST">
+          <input type="hidden" name="nombre" value="Blusa Tradicional">
+          <input type="hidden" name="precio" value="500">
+          <button class="btn" onclick="addToCart('Centro de mesa', 450)">Agregar al carrito</button>
+
+        </form>
+      </div>
+
+      <!-- Producto 4 -->
+      <div class="producto-card"
+     data-material="madera"
+     data-tamano="mediano"
+     data-uso="decoracion">
+        <img src="manualidades/m2.jpg" alt="Alebrije">
+        <h3>Bolsa</h3>
+        <p class="precio">$700 MXN</p>
+        <p class="descripcion">Figura artesanal de madera pintada a mano.</p>
+        <form action="agregar_carrito.php" method="POST">
+          <input type="hidden" name="nombre" value="Alebrije">
+          <input type="hidden" name="precio" value="700">
+           <button class="btn" onclick="addToCart('Centro de mesa', 450)">Agregar al carrito</button>
+
+        </form>
+      </div>
+
+      <!-- Producto 5 -->
+      <div class="producto-card"
+     data-material="madera"
+     data-tamano="mediano"
+     data-uso="decoracion">
+        <img src="manualidades/m3.jpg" alt="Blusa tradicional">
+        <h3>Bolsa</h3>
+        <p class="precio">$420 MXN</p>
+        <p class="descripcion">Blusa artesanal con bordados florales.</p>
+        <form action="agregar_carrito.php" method="POST">
+          <input type="hidden" name="nombre" value="Blusa María">
+          <input type="hidden" name="precio" value="420">
+         <button class="btn" onclick="addToCart('Centro de mesa', 450)">Agregar al carrito</button>
+        </form>
+      </div>
+<!-- Producto 6 -->
+     <div class="producto-card"
+     data-material="madera"
+     data-tamano="mediano"
+     data-uso="decoracion">
+        <img src="manualidades/m4.jpg" alt="Blusa tradicional">
+        <h3>Bolsa</h3>
+        <p class="precio">$420 MXN</p>
+        <p class="descripcion">Blusa artesanal con bordados florales.</p>
+        <form action="agregar_carrito.php" method="POST">
+          <input type="hidden" name="nombre" value="Blusa María">
+          <input type="hidden" name="precio" value="420">
+        <button class="btn" onclick="addToCart('Centro de mesa', 450)">Agregar al carrito</button>
+        </form>
+      </div>
+      <!-- Producto 7 -->
+      <div class="producto-card"
+     data-material="madera"
+     data-tamano="mediano"
+     data-uso="decoracion">
+        <img src="manualidades/m5.jpg" alt="Blusa tradicional">
+        <h3>Aretes</h3>
+        <p class="precio">$420 MXN</p>
+        <p class="descripcion">Blusa artesanal con bordados florales.</p>
+        <form action="agregar_carrito.php" method="POST">
+          <input type="hidden" name="nombre" value="Blusa María">
+          <input type="hidden" name="precio" value="420">
+          <button class="btn" onclick="addToCart('Centro de mesa', 450)">Agregar al carrito</button>
+
+        </form>
+      </div>
+      <!-- Producto 8 -->
+      <div class="producto-card"
+     data-material="madera"
+     data-tamano="mediano"
+     data-uso="decoracion">
+        <img src="manualidades/m6.jpg" alt="Blusa tradicional">
+        <h3>Collar</h3>
+        <p class="precio">$420 MXN</p>
+        <p class="descripcion">Blusa artesanal con bordados florales.</p>
+        <form action="agregar_carrito.php" method="POST">
+          <input type="hidden" name="nombre" value="Blusa María">
+          <input type="hidden" name="precio" value="420">
+          <button class="btn" onclick="addToCart('Centro de mesa', 450)">Agregar al carrito</button>
+
+        </form>
+      </div>
+      <!-- Producto 9 -->
+      <div class="producto-card"
+     data-material="madera"
+     data-tamano="mediano"
+     data-uso="decoracion">
+        <img src="manualidades/m7.jpg" alt="Blusa tradicional">
+        <h3>Bolso</h3>
+        <p class="precio">$420 MXN</p>
+        <p class="descripcion">Blusa artesanal con bordados florales.</p>
+        <form action="agregar_carrito.php" method="POST">
+          <input type="hidden" name="nombre" value="Blusa María">
+          <input type="hidden" name="precio" value="420">
+          <button class="btn" onclick="addToCart('Centro de mesa', 450)">Agregar al carrito</button>
+
+        </form>
+      </div>
+      <!-- Producto 10 -->
+      <div class="producto-card"
+     data-material="madera"
+     data-tamano="mediano"
+     data-uso="decoracion">
+        <img src="manualidades/m8.jpg" alt="Blusa tradicional">
+        <h3>Servilleta</h3>
+        <p class="precio">$420 MXN</p>
+        <p class="descripcion">Blusa artesanal con bordados florales.</p>
+        <form action="agregar_carrito.php" method="POST">
+          <input type="hidden" name="nombre" value="Blusa María">
+          <input type="hidden" name="precio" value="420">
+         <button class="btn" onclick="addToCart('Centro de mesa', 450)">Agregar al carrito</button>
+
+        </form>
+      </div>
+      <!-- Producto 11 -->
+      <div class="producto-card"
+     data-material="madera"
+     data-tamano="mediano"
+     data-uso="decoracion">
+        <img src="manualidades/m9.jpg" alt="Blusa tradicional">
+        <h3>Servilletero</h3>
+        <p class="precio">$420 MXN</p>
+        <p class="descripcion">Blusa artesanal con bordados florales.</p>
+        <form action="agregar_carrito.php" method="POST">
+          <input type="hidden" name="nombre" value="Blusa María">
+          <input type="hidden" name="precio" value="420">
+          <button class="btn" onclick="addToCart('Centro de mesa', 450)">Agregar al carrito</button>
+        </form>
+      </div>
+<!-- Producto 12 -->
+      <div class="producto-card"
+     data-material="madera"
+     data-tamano="mediano"
+     data-uso="decoracion">
+        <img src="manualidades/m10.jpg" alt="Blusa tradicional">
+        <h3>Tenate frutero</h3>
+        <p class="precio">$420 MXN</p>
+        <p class="descripcion">Blusa artesanal con bordados florales.</p>
+        <form action="agregar_carrito.php" method="POST">
+          <input type="hidden" name="nombre" value="Blusa María">
+          <input type="hidden" name="precio" value="420">
+        <button class="btn" onclick="addToCart('Centro de mesa', 450)">Agregar al carrito</button>
+        </form>
+      </div>
+<!-- Producto 13 -->
+      <div class="producto-card"
+     data-material="madera"
+     data-tamano="mediano"
+     data-uso="decoracion">
+        <img src="manualidades/m11.jpg" alt="Blusa tradicional">
+        <h3>Servilleta</h3>
+        <p class="precio">$420 MXN</p>
+        <p class="descripcion">Blusa artesanal con bordados florales.</p>
+        <form action="agregar_carrito.php" method="POST">
+          <input type="hidden" name="nombre" value="Blusa María">
+          <input type="hidden" name="precio" value="420">
+        <button class="btn" onclick="addToCart('Centro de mesa', 450)">Agregar al carrito</button>
+
+        </form>
+      </div>
+      <!-- Producto 14 -->
+      <div class="producto-card"
+     data-material="madera"
+     data-tamano="mediano"
+     data-uso="decoracion">
+        <img src="manualidades/m12.jpg" alt="Blusa tradicional">
+        <h3>Bolso</h3>
+        <p class="precio">$420 MXN</p>
+        <p class="descripcion">Blusa artesanal con bordados florales.</p>
+        <form action="agregar_carrito.php" method="POST">
+          <input type="hidden" name="nombre" value="Blusa María">
+          <input type="hidden" name="precio" value="420">
+         <button class="btn" onclick="addToCart('Centro de mesa', 450)">Agregar al carrito</button>
+
+        </form>
+      </div>
+      <!-- Producto 15 -->
+      <div class="producto-card"
+     data-material="madera"
+     data-tamano="mediano"
+     data-uso="decoracion">
+        <img src="manualidades/m13.jpg" alt="Blusa tradicional">
+        <h3>Servilleta</h3>
+        <p class="precio">$420 MXN</p>
+        <p class="descripcion">Blusa artesanal con bordados florales.</p>
+        <form action="agregar_carrito.php" method="POST">
+          <input type="hidden" name="nombre" value="Blusa María">
+          <input type="hidden" name="precio" value="420">
+           <button class="btn" onclick="addToCart('Centro de mesa', 450)">Agregar al carrito</button>
+
+        </form>
+      </div>
+      <!-- Producto 16 -->
+      <div class="producto-card"
+     data-material="madera"
+     data-tamano="mediano"
+     data-uso="decoracion">
+        <img src="manualidades/m14.jpg" alt="Blusa tradicional">
+        <h3>Aretes</h3>
+        <p class="precio">$420 MXN</p>
+        <p class="descripcion">Blusa artesanal con bordados florales.</p>
+        <form action="agregar_carrito.php" method="POST">
+          <input type="hidden" name="nombre" value="Blusa María">
+          <input type="hidden" name="precio" value="420">
+         <button class="btn" onclick="addToCart('Centro de mesa', 450)">Agregar al carrito</button>
+
+        </form>
+      </div>
+
+    </div> <!-- Cierra grid-productos -->
+
+<!-- 🔹 Formulario modal de filtrado -->
+<div id="formOverlayManu"></div>
+
+<div id="formOverlayManu"></div>
+<div id="formularioManu">
+  <h2>Filtrar Manualidades</h2>
+  <form id="formFiltroManu">
+    <label for="material">Material:</label>
+    <select id="material" name="material" required>
+      <option value="">--Selecciona--</option>
+      <option value="madera">Madera</option>
+      <option value="barro">Barro</option>
+      <option value="tela">Tela</option>
+      <option value="papel">Papel</option>
+    </select>
+
+    <label for="tamano">Tamaño:</label>
+    <select id="tamano" name="tamano" required>
+      <option value="">--Selecciona--</option>
+      <option value="pequeno">Pequeño</option>
+      <option value="mediano">Mediano</option>
+      <option value="grande">Grande</option>
+    </select>
+
+    <label for="uso">Uso:</label>
+    <select id="uso" name="uso" required>
+      <option value="">--Selecciona--</option>
+      <option value="decoracion">Decoración</option>
+      <option value="regalo">Regalo</option>
+      <option value="hogar">Hogar</option>
+    </select>
+
+    <div class="botones-form">
+      <button type="submit">Buscar</button>
+      <button type="button" id="cerrarFormularioManu">Cancelar</button>
+    </div>
+  </form>
+</div>
+ <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const abrirBtn = document.getElementById('abrirFormularioManu');
+  const formModal = document.getElementById('formularioManu');
+  const cerrarBtn = document.getElementById('cerrarFormularioManu');
+  const overlay = document.getElementById('formOverlayManu');
+
+  abrirBtn.addEventListener('click', e => {
+    e.preventDefault();
+    formModal.style.display = 'block';
+    overlay.style.display = 'block';
+  });
+
+  function cerrarFormulario() {
+    formModal.style.display = 'none';
+    overlay.style.display = 'none';
+  }
+
+  cerrarBtn.addEventListener('click', cerrarFormulario);
+  overlay.addEventListener('click', cerrarFormulario);
+
+  // Filtrar productos
+  document.getElementById('formFiltroManu').addEventListener('submit', e => {
+    e.preventDefault();
+    const material = e.target.material.value;
+    const tamano = e.target.tamano.value;
+    const uso = e.target.uso.value;
+    cerrarFormulario();
+
+    document.querySelectorAll('.producto-card').forEach(prod => {
+      const m = prod.getAttribute('data-material');
+      const t = prod.getAttribute('data-tamano');
+      const u = prod.getAttribute('data-uso');
+      prod.style.display = (m === material && t === tamano && u === uso) ? 'block' : 'none';
+    });
+  });
+});
+
+// 🎵 Música
+const musicBtn = document.getElementById('music-btn');
+const music = document.getElementById('carousel-music');
+let isPlaying = false;
+
+musicBtn.addEventListener('click', () => {
+  if (isPlaying) {
+    music.pause();
+    musicBtn.textContent = '🎵 Play Music';
+  } else {
+    music.play();
+    musicBtn.textContent = '🔇 Pause Music';
+  }
+  isPlaying = !isPlaying;
+});
+
+// 🛒 Carrito
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+const cartCount = document.getElementById('cart-count');
+const cartPanel = document.getElementById('cart-panel');
+const cartItemsContainer = document.querySelector('.cart-items');
+const cartTotalEl = document.querySelector('.cart-total');
+
+function renderCart() {
+  cartItemsContainer.innerHTML = '';
+  let total = 0;
+  cart.forEach((item, index) => {
+    const div = document.createElement('div');
+    div.classList.add('cart-item');
+    div.innerHTML = `${item.nombre} - $${item.precio} MXN 
+      <button onclick="removeItem(${index})">❌</button>`;
+    cartItemsContainer.appendChild(div);
+    total += Number(item.precio);
+  });
+  cartTotalEl.textContent = `Total: $${total} MXN`;
+  cartCount.textContent = cart.length;
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+function addToCart(nombre, precio) {
+  cart.push({ nombre, precio });
+  renderCart();
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  renderCart();
+}
+
+function clearCart() {
+  cart = [];
+  renderCart();
+}
+
+function toggleCart() {
+  cartPanel.classList.toggle('open');
+}
+
+renderCart();
+</script>
+
+</body>
+</html>
